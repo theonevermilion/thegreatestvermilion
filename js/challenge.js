@@ -1,0 +1,13 @@
+import { seededIndex, localDateKey } from './utils.js';
+
+const CHALLENGES = [
+  { title: 'Build a Simple API', category: 'Web Development', difficulty: 3, duration: '45 min', objective: 'Create a tiny REST-style API that returns a list of projects.', learn: ['API basics', 'HTTP methods', 'JSON structure', 'async / await'], mission: 'Use JavaScript to create a small endpoint with GET and POST behaviour. Validate input and return predictable JSON.', starter: 'Create a small in-memory array and write functions that list and add records.' },
+  { title: 'Design a Database Schema', category: 'Database', difficulty: 2, duration: '35 min', objective: 'Model a small task management application with a clear relational structure.', learn: ['Entities and attributes', 'Primary keys', 'Foreign keys', 'Normalization basics'], mission: 'Sketch the tables for users, projects, and tasks. Define their relationships and explain why each key exists.', starter: 'Start with three entities: User, Project, and Task.' },
+  { title: 'Create a Responsive Component', category: 'UI/UX + Frontend', difficulty: 2, duration: '40 min', objective: 'Build a responsive dashboard card that remains readable on a narrow screen.', learn: ['CSS grid and flexbox', 'Responsive breakpoints', 'Visual hierarchy', 'Accessibility basics'], mission: 'Build one card with a title, description, status, and progress indicator. Test it at 320px and 1280px.', starter: 'Start with semantic HTML and one mobile-first media query.' },
+  { title: 'Explore an AI Use Case', category: 'Artificial Intelligence', difficulty: 3, duration: '50 min', objective: 'Design a responsible AI-powered feature for a small personal app.', learn: ['Input and output design', 'Prompt structure', 'Evaluation', 'Privacy considerations'], mission: 'Choose one repetitive task. Draft an AI workflow and define how you would verify its output.', starter: 'Use a non-sensitive example and write three success criteria.' },
+  { title: 'Solve a Small Algorithm Problem', category: 'Problem Solving', difficulty: 3, duration: '40 min', objective: 'Write a function that finds duplicate values in an array.', learn: ['Arrays', 'Sets', 'Testing edge cases', 'Time complexity intuition'], mission: 'Implement a duplicate finder and test empty, unique, repeated, and mixed arrays.', starter: 'Try solving it first with a Set, then explain the approach.' }
+];
+
+export function getLocalDailyChallenge(dateKey = localDateKey()) {
+  return { ...CHALLENGES[seededIndex(`challenge-${dateKey}`, CHALLENGES.length)], date: dateKey, dayNumber: Math.max(1, Math.ceil((new Date(`${dateKey}T00:00:00`) - new Date(`${dateKey.slice(0,4)}-01-01T00:00:00`)) / 86400000) + 1), source: 'Curated local library' };
+}

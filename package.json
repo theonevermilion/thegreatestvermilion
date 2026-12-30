@@ -1,0 +1,7 @@
+{
+  "name": "vermilion-the-greatest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A personal command center for 2027 built with HTML, CSS, and Vanilla JavaScript."
+}

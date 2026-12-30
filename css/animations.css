@@ -1,0 +1,10 @@
+@keyframes landingRise{from{opacity:0;transform:translateY(20px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes modalPop{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toastIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulseRed{0%,100%{box-shadow:0 0 0 0 rgba(240,68,67,.3)}50%{box-shadow:0 0 0 7px rgba(240,68,67,0)}}
+@keyframes comicPop{0%{transform:scale(.96) rotate(-1deg)}55%{transform:scale(1.015) rotate(.3deg)}100%{transform:scale(1) rotate(0)}}
+.hero-panel .live-dot{animation:pulseRed 2.2s infinite}
+.progress-fill{animation:comicPop .65s both}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
